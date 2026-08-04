@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微波仿真记事本</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Microwave Simulation Notebook</p>
+          <h1>微波仿真记事本</h1>
+          <p>集中记录仿真待办、参数、结果和每一项执行情况，适合天线、滤波器、谐振腔等微波项目。</p>
+        </div>
+        <section class="summary" aria-label="执行概览">
+          <article><span id="total-count">0</span><small>总事项</small></article>
+          <article><span id="done-count">0</span><small>已完成</small></article>
+          <article><span id="progress-count">0</span><small>进行中</small></article>
+          <article><span id="todo-count">0</span><small>待办步骤</small></article>
+        </section>
+      </header>
+
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">新增仿真记录</h2>
+        <form id="simulation-form">
+          <label>任务名称<input id="task-title" required placeholder="例如：优化 2.45GHz 贴片天线 S11" /></label>
+          <label>仿真类型<select id="simulation-type"><option>天线</option><option>滤波器</option><option>波导/腔体</option><option>PCB 互连</option><option>其他</option></select></label>
+          <label>执行状态<select id="status"><option value="todo">待开始</option><option value="running">进行中</option><option value="blocked">受阻</option><option value="done">已完成</option></select></label>
+          <label>优先级<select id="priority"><option>高</option><option>中</option><option>低</option></select></label>
+          <label class="wide">待办事项列表<textarea id="todos" rows="4" placeholder="每行一项，例如：\n建立几何模型\n设置端口和边界\n扫频并导出 S 参数"></textarea></label>
+          <label>执行情况<textarea id="execution" rows="4" placeholder="记录网格划分、求解器设置、当前进展、问题或下一步"></textarea></label>
+          <label>仿真结果<textarea id="result" rows="4" placeholder="记录 S 参数、增益、带宽、场分布结论或截图说明"></textarea></label>
+          <label class="wide">备注/参数<textarea id="notes" rows="3" placeholder="材料、边界条件、端口、频段、版本号等"></textarea></label>
+          <button type="submit">添加到记事本</button>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="筛选工具">
+        <input id="search" placeholder="搜索任务、待办、执行情况或结果" />
+        <select id="filter-status"><option value="all">全部状态</option><option value="todo">待开始</option><option value="running">进行中</option><option value="blocked">受阻</option><option value="done">已完成</option></select>
+      </section>
+
+      <section class="board" id="records" aria-live="polite"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
